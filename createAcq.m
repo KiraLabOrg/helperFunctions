@@ -24,6 +24,12 @@ function createAcq(mouse_num,date_num,FOV_num,Acq_num,varargin)
         error('Essential variables are missing!')
     end
 
+    % Optional session subfolder (e.g. 'passive') — appended to defaultDir so
+    % Acquisition2P searches there and saves Corrected/ inside it.
+    if exist('session_subfolder','var') && ~isempty(session_subfolder)
+        defaultDir = fullfile(defaultDir, session_subfolder);
+    end
+
     % FOV name
     if ~exist('FOV_name','var')
         FOV_name = sprintf('FOV%d_%05d',FOV_num,Acq_num);
