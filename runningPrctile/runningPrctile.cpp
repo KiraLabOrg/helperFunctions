@@ -19,9 +19,9 @@ void runningPrctile(DataType* dataArray, DataType* resultArray,
 	sort(runningWin.begin(), runningWin.end()); // Start sorted so we can binary search to find oldest element.
 	
 	unsigned int iNext = 0;
-	vector<DataType>::iterator pOldestElement;
-	vector<DataType>::iterator pNextElement;
-	vector<DataType>::iterator i;
+	typename vector<DataType>::iterator pOldestElement;
+	typename vector<DataType>::iterator pNextElement;
+	typename vector<DataType>::iterator i;
 
 	// Processing loop:
 	for (unsigned int iWinStart = 0; iWinStart < dataArrayLength - winLength - 1; iWinStart++){
